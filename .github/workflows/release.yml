@@ -1,0 +1,16 @@
+name: Release Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    uses: Little-Princess-Studio/medot-official-plugin-registry/.github/workflows/publish-plugin.yml@main
+    with:
+      plugin_name: 'ACE-Step 1.5'
+      plugin_description: 'Local ComfyUI ACE-Step 1.5 fast BGM & ME music generation.'
+      target: 'any'
+    secrets: inherit
